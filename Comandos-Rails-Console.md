@@ -1,0 +1,35 @@
+**3.0.0 :003 > r = Restaurant.new(name: "Habbis", address: 'Indianopolis, 3456')**<br/>
+=> #<Restaurant id: nil, name: "Habbis", address: "Indianopolis, 3456", created_at: nil, updated_at: nil>
+***
+
+**3.0.0 :004 > r.save**<br/>
+  TRANSACTION (0.4ms)  BEGIN
+  Restaurant Create (2.8ms)  INSERT INTO "restaurants" ("name", "address", "created_at", "updated_at") VALUES ($1, $2, $3, $4) RETURNING "id"  [["name", "Habbis"],
+ ["address", "Indianopolis, 3456"], ["created_at", "2021-04-27 15:49:44.148067"], ["updated_at", "2021-04-27 15:49:44.148067"]]
+  TRANSACTION (2.2ms)  COMMIT
+ => true
+***
+**3.0.0 :005 > r**<br/>
+ => #<Restaurant id: 2, name: "Habbis", address: "Indianopolis, 3456", created_at: "2021-04-27 15:49:44.148067000 +0000", updated_at: "2021-04-27 15:49:44.14806700
+0 +0000">
+***
+**3.0.0 :007 > p1 = Product.new(name: 'Pizza', value: 50.0, restaurant: r)**<br/>
+ => #<Product id: nil, name: "Pizza", value: 50.0, restaurant_id: "2", created_at: nil, updated_at: nil>
+***
+**3.0.0 :008 > p1.save**<br>
+  TRANSACTION (0.4ms)  BEGIN
+  Product Create (2.6ms)  INSERT INTO "products" ("name", "value", "restaurant_id", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"  [["name
+", "Pizza"], ["value", 50.0], ["restaurant_id", "2"], ["created_at", "2021-04-27 15:55:47.467518"], ["updated_at", "2021-04-27 15:55:47.467518"]]
+  TRANSACTION (2.3ms)  COMMIT
+ => true
+***
+**3.0.0 :009 > r.products**<br>
+  Product Load (0.5ms)  SELECT "products".* FROM "products" WHERE "products"."restaurant_id" = $1 /* loading for inspect */ LIMIT $2  [["restaurant_id", "2"], ["LI
+MIT", 11]]
+ => #<ActiveRecord::Associations::CollectionProxy [#<Product id: 1, name: "Pizza", value: 50.0, restaurant_id: "2", created_at: "2021-04-27 15:55:47.467518000 +000
+0", updated_at: "2021-04-27 15:55:47.467518000 +0000">]>
+
+
+
+
+
