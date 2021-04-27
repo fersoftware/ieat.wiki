@@ -28,6 +28,12 @@
 MIT", 11]]
  => #<ActiveRecord::Associations::CollectionProxy [#<Product id: 1, name: "Pizza", value: 50.0, restaurant_id: "2", created_at: "2021-04-27 15:55:47.467518000 +000
 0", updated_at: "2021-04-27 15:55:47.467518000 +0000">]>
+***
+**3.0.0 :010 > p1.restaurant**<br>
+ => #<Restaurant id: 2, name: "Habbis", address: "Indianopolis, 3456", created_at: "2021-04-27 15:49:44.148067000 +0000", updated_at: "2021-04-27 15:49:44.14806700
+0 +0000">
+
+
 
 
 
