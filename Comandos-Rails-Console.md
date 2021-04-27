@@ -32,6 +32,21 @@ MIT", 11]]
 **3.0.0 :010 > p1.restaurant**<br>
  => #<Restaurant id: 2, name: "Habbis", address: "Indianopolis, 3456", created_at: "2021-04-27 15:49:44.148067000 +0000", updated_at: "2021-04-27 15:49:44.14806700
 0 +0000">
+***
+**3.0.0 :001 > Product.last**<br>
+  Product Load (0.8ms)  SELECT "products".* FROM "products" ORDER BY "products"."id" DESC LIMIT $1  [["LIMIT", 1]]
+ => #<Product id: 2, name: "Baconzitos", value: 10.0, restaurant_id: "2", created_at: "2021-04-27 22:43:45.252995000 +0000", updated_at: "2021-04-27 22:43:45.25299
+5000 +0000">
+***
+**3.0.0 :002 > Product.last.destroy**<br>
+  Product Load (0.6ms)  SELECT "products".* FROM "products" ORDER BY "products"."id" DESC LIMIT $1  [["LIMIT", 1]]
+  TRANSACTION (0.4ms)  BEGIN
+  Product Destroy (0.7ms)  DELETE FROM "products" WHERE "products"."id" = $1  [["id", 2]]
+  TRANSACTION (1.9ms)  COMMIT
+ => #<Product id: 2, name: "Baconzitos", value: 10.0, restaurant_id: "2", created_at: "2021-04-27 22:43:45.252995000 +0000", updated_at: "2021-04-27 22:43:45.25299
+5000 +0000">
+
+
 
 
 
