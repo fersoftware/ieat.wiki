@@ -1,7 +1,7 @@
 **criar Dockerfile na raiz***
 adidionar isso
 
-```FROM ruby:3.0.1-alpine
+```FROM ruby:3.0.0-alpine
 
 ENV TZ America/Sao_Paulo
 ENV LANG pt_BR.UTF-8
