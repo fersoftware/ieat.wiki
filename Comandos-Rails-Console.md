@@ -58,6 +58,28 @@ MIT", 11]]
   TRANSACTION (2.7ms)  COMMIT
  => true
 ***
+3**.0.0 :008 > User.last.restaurant!**<br>
+  User Load (0.7ms)  SELECT "users".* FROM "users" ORDER BY "users"."id" DESC LIMIT $1  [["LIMIT", 1]]<br>
+  TRANSACTION (0.4ms)  BEGIN<br>
+  User Update (0.7ms)  UPDATE "users" SET "updated_at" = $1, "role" = $2 WHERE "users"."id" = $3  [["updated_at", "2021-04-28 01:34:49.186428"], ["role", 1], ["id"
+, 1]]
+  TRANSACTION (2.4ms)  COMMIT
+ => true
+***
+**3.0.0 :009 > user.restaurant = Restaurant.find(2)**<br>
+  Restaurant Load (0.5ms)  SELECT "restaurants".* FROM "restaurants" WHERE "restaurants"."id" = $1 LIMIT $2  [["id", 2], ["LIMIT", 1]]<br>
+  Restaurant Load (0.5ms)  SELECT "restaurants".* FROM "restaurants" WHERE "restaurants"."user_id" = $1 LIMIT $2  [["user_id", 1], ["LIMIT", 1]]<br>
+  TRANSACTION (0.4ms)  BEGIN<br>
+  Restaurant Update (0.8ms)  UPDATE "restaurants" SET "updated_at" = $1, "user_id" = $2 WHERE "restaurants"."id" = $3  [["updated_at", "2021-04-28 01:37:19.538442"
+], ["user_id", 1], ["id", 2]]
+  TRANSACTION (2.2ms)  COMMIT<br>
+ => #<Restaurant id: 2, name: "Habbis", address: "Indianopolis, 3456", created_at: "2021-04-27 15:49:44.148067000 +0000", updated_at: "2021-04-28 01:37:19.53...<br>
+**3.0.0 :010 > user.save**<br>
+ => true
+
+3.0.0 :010 >
+***
+
 
 
 
