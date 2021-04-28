@@ -6,7 +6,7 @@ Finished in 0.06415 seconds (files took 1.24 seconds to load)<br>
 
 example:
 
-` require 'rails_helper'
+``` require 'rails_helper'
 
 RSpec.describe Restaurant do
   context 'testing total of products' do
@@ -20,4 +20,4 @@ RSpec.describe Restaurant do
     end
   end
 end
-`
+```
