@@ -40,3 +40,18 @@ dio_ieat      latest         e1319ce358f3   15 seconds ago   950MB
 fersoft@DESKTOP-9C6VMVN:~/ieat$
 
 ```
+### Saber o que está rodando
+```
+fersoft@DESKTOP-9C6VMVN:~/ieat$ sudo docker ps
+CONTAINER ID   IMAGE             COMMAND                  CREATED         STATUS                  PORTS                                       NAMES
+59c74a73de28   dio_ieat          "./scripts/server.sh"    6 minutes ago   Up Less than a second   0.0.0.0:3000->3000/tcp, :::3000->3000/tcp   ieat
+18b170d24502   postgres:alpine   "docker-entrypoint.s…"   6 minutes ago   Up 1 second             0.0.0.0:5432->5432/tcp, :::5432->5432/tcp   ieat-db
+96c4ee691347   redis:alpine      "docker-entrypoint.s…"   6 minutes ago   Up 1 second             0.0.0.0:6379->6379/tcp, :::6379->6379/tcp   redis
+fersoft@DESKTOP-9C6VMVN:~/ieat$
+```
+
+### Subir um docker-composer
+```
+fersoft@DESKTOP-9C6VMVN:~/ieat$ sudo docker-compose up
+```
+
